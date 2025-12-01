@@ -1,23 +1,42 @@
 import random
 import time
-INTERVAL = 1000
-total_points = INTERVAL ** 2
-circle_points = 0
-square_points = 0
+
+INTERVALLUM = 1000
+osszes_pont = INTERVALLUM ** 2
+
+korben_pont = 0
+negyzetben_pont = 0
+
 print("=" * 60)
 print("Összes pont | Körben lévő pont | Arány | Pi becslés")
 print("-" * 60)
-update_interval =500
-for i in range(1, total_points + 1):
-    rand_x = random.uniform(-1, 1)  #véletlen pontok
-    rand_y = random.uniform(-1, 1)
-    if rand_x ** 2 + rand_y ** 2 <= 1: #körön belül v kívül
-        circle_points += 1
-    square_points = i
-    if i % update_interval == 0 or i == total_points:
-        pi = 4 * circle_points / square_points
-        ratio = circle_points / square_points if square_points > 0 else 0    #arány
 
-        print(f"\r{i:12,d} | {circle_points:15,d} | {ratio:.4f} | Pi ≈ {pi:.10f}", end="", flush=True)
-        if i < total_points:
+frissites_intervallum = 500
+
+for szamlalo in range(1, osszes_pont + 1):
+    # Véletlen koordináták generálása
+    veletlen_x = random.uniform(-1, 1)
+    veletlen_y = random.uniform(-1, 1)
+
+    # körön belül van e
+    if veletlen_x ** 2 + veletlen_y ** 2 <= 1:
+        korben_pont += 1
+
+    negyzetben_pont = szamlalo
+
+    if szamlalo % frissites_intervallum == 0 or szamlalo == osszes_pont:
+        pi_becsles = 4 * korben_pont / negyzetben_pont
+        arany = korben_pont / negyzetben_pont if negyzetben_pont > 0 else 0
+
+        print(f"\r{szamlalo:12,d} | {korben_pont:15,d} | {arany:.4f} | Pi ≈ {pi_becsles:.10f}",
+              end="", flush=True)
+
+        if szamlalo < osszes_pont:
             time.sleep(0.01)
+
+print()
+print("=" * 60)
+print(f"\nVÉGEREDMÉNY:")
+print(f"Összes generált pont: {osszes_pont:,}")
+print(f"Körön belüli pontok: {korben_pont:,}")
+print(f"Pi becslés: {4 * korben_pont / osszes_pont:.10f}")
